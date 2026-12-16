@@ -41,3 +41,10 @@ zygisk {
     entrypoint = "io.nomount.appmask.Main"
     archiveName = "appmask"
 }
+
+dependencies {
+    // The loader runtime is what calls Main.main() after injection.
+    implementation 'com.github.vova7878.ZygoteLoader:runtime:939adb5685'
+    // ART entry-point hooking, used to wrap the package manager methods.
+    implementation 'com.github.vova7878:AndroidVMTools:b3d71a99e6'
+}
