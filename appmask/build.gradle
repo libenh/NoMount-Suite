@@ -1,0 +1,8 @@
+// AppMask is the package-visibility half of the suite: it runs inside
+// system_server and answers package queries as if the hidden apps were never
+// installed. The build is deliberately its own Gradle project - the Rust and
+// kernel toolchains in the repository root do not build it, and CI treats it as
+// an independent job whose output is merged into the module zip.
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

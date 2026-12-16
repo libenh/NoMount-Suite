@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+    id 'com.github.vova7878.ZygoteLoader' version '939adb5685'
+}
+
+android {
+    namespace 'io.nomount.appmask'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 30
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            // The entry point is called by name from the loader; keep shrinking off
+            // until the keep rules have been proven against a running device.
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+zygisk {
+    // system_server is where every PackageManager query is answered, so filtering
+    // here covers apps that talk to IPackageManager directly as well.
+    packages("android")
+
+    id = "nomount-appmask"
+    name = "NoMount AppMask"
+    author = "libenh"
+    description = "Package visibility filtering for NoMount Suite"
+    entrypoint = "io.nomount.appmask.Main"
+    archiveName = "appmask"
+}
