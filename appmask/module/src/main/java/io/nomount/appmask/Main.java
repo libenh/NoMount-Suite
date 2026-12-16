@@ -2,8 +2,6 @@ package io.nomount.appmask;
 
 import android.util.Log;
 
-import com.v7878.zygisk.ZygoteLoader;
-
 import top.canyie.pine.Pine;
 
 /**
@@ -24,8 +22,7 @@ public final class Main {
     @SuppressWarnings("unused")
     public static void main() {
         try {
-            String process = ZygoteLoader.getProcessName();
-            Log.i(TAG, "injected into " + process);
+            Log.i(TAG, "injected into pid " + android.os.Process.myPid());
 
             Policy.get().load(true);
             Callers.get().load(true);
