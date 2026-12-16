@@ -22,6 +22,18 @@ mkdir -p "$SRC_DIR" || exit 1
 [ -f "$SRC" ] || : > "$SRC" || exit 1
 
 mkdir -p "$DST_DIR" || exit 1
+
+# Pine's hook engine needs libpine.so, and system_server can only read it from
+# here: /data/adb belongs to root and the framework is not allowed in.
+LIB_SRC="$MODDIR/jni"
+if [ -d "$LIB_SRC" ]; then
+    rm -rf "$DST_DIR/jni"
+    cp -R "$LIB_SRC" "$DST_DIR/jni" || exit 1
+    find "$DST_DIR/jni" -type f -exec chown 0:1000 {} + 2>/dev/null || true
+    find "$DST_DIR/jni" -type f -exec chmod 0644 {} + || exit 1
+    find "$DST_DIR/jni" -type d -exec chmod 0755 {} + || exit 1
+fi
+
 if [ -f "$SRC" ] && [ -s "$SRC" ]; then
     TMP="$DST.tmp.$$"
     cat "$SRC" > "$TMP" || { rm -f "$TMP"; exit 1; }

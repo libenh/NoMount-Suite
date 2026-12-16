@@ -3,6 +3,7 @@ package io.nomount.appmask;
 import android.util.Log;
 
 import top.canyie.pine.Pine;
+import top.canyie.pine.PineConfig;
 
 /**
  * Entry point called by the ZygoteLoader runtime after the module has been
@@ -16,6 +17,13 @@ import top.canyie.pine.Pine;
 public final class Main {
     static final String TAG = "AppMask";
 
+    /**
+     * Where the suite places Pine's native library: a path system_server can
+     * read. The module's own /data/adb directory is not, and system_server has
+     * no APK lib directory to load it from.
+     */
+    private static final String LIB_DIR = "/data/system/nomount_appmask/jni";
+
     private Main() {
     }
 
@@ -26,6 +34,10 @@ public final class Main {
 
             Policy.get().load(true);
             Callers.get().load(true);
+
+            String lib = LIB_DIR + (android.os.Process.is64Bit()
+                    ? "/arm64-v8a/libpine.so" : "/armeabi-v7a/libpine.so");
+            PineConfig.libLoader = () -> System.load(lib);
 
             // Loads libpine.so and prepares the runtime hook engine. If this
             // throws, the rest of the suite still boots; only hiding is lost.
