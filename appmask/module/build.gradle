@@ -27,6 +27,17 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    // The loader packaging step turns every native library it finds into
+    // zygisk/<abi>.so. Pine's library would take the stub's place and the
+    // module would never load. Keep it out of the APK's jni directory: CI adds
+    // the same file under jni/ afterwards, where nothing mistakes it for the
+    // entry point.
+    packaging {
+        jniLibs {
+            excludes += ['**/libpine.so']
+        }
+    }
 }
 
 zygisk {
