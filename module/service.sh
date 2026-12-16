@@ -564,6 +564,11 @@ if [ -x "$BIN" ] && [ ! -e "$NMDIR/disabled" ]; then
     unset _arc
 fi
 
+if [ -f "$MODDIR/appmask-sync.sh" ]; then
+    sh "$MODDIR/appmask-sync.sh" >/dev/null 2>&1 ||
+        nmlog "⚠ appmask: could not mirror the policy to /data/system"
+fi
+
 nm_svc_card
 : > "$NMDIR/.card.done" 2>/dev/null
 exit 0

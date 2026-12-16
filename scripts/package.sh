@@ -278,6 +278,7 @@ fi
 
 SCRIPTS=(
     action.sh
+    appmask-sync.sh
     checkwatch.sh
     customize.sh
     lib.sh
@@ -410,6 +411,10 @@ package_zip() {
             # lkm/ is the engine modules plus a README that is deliberately not shipped;
             # the count gate for the .ko files is in the lkm block below.
             lkm/*) continue ;;
+            # The AppMask payload (dex, loader stub, Pine's library) is produced by
+            # the appmask job and staged as a unit below; it is never part of the
+            # source tree, so there is nothing here to account for by name.
+            appmask/*) continue ;;
         esac
         case " ${SCRIPTS[*]} " in
             *" $rel "*) continue ;;
@@ -441,6 +446,27 @@ package_zip() {
         exit 1
     fi
     echo "engineBuild=$engine" >> "$staging/module.prop"
+
+    # AppMask: dex, loader stub and Pine's library, all built by the appmask job
+    # and staged into module/appmask before this runs. Absent on a local build
+    # without a JDK and the Android SDK, which is not fatal: the zip then simply
+    # carries no AppMask and the WebUI reports the feature as missing. Half a
+    # payload is worse than none, so the entry point is only advertised when the
+    # three files that make it work are all there.
+    if [ -d "$MODULE_DIR/appmask" ]; then
+        cp -R "$MODULE_DIR/appmask/." "$staging/" || {
+            echo "fatal: could not stage module/appmask" >&2
+            rm -rf "$staging"
+            exit 1
+        }
+        if [ -s "$staging/classes.dex" ] && [ -s "$staging/zygisk/arm64-v8a.so" ] \
+           && [ -s "$staging/jni/arm64-v8a/libpine.so" ]; then
+            echo "entrypoint=io.nomount.appmask.Main" >> "$staging/module.prop"
+        else
+            echo "    !! module/appmask is present but incomplete - shipping no AppMask" >&2
+            rm -rf "$staging/classes.dex" "$staging/zygisk" "$staging/jni"
+        fi
+    fi
 
     # The two flavors are different artifacts and need different OTA endpoints. Both used
     # to ship the SAME module.prop, so both pointed at update.json, which only ever names

@@ -294,6 +294,19 @@ set_perm "$NMDIR" 0 0 0700 u:object_r:adb_data_file:s0
 CONF="$NMDIR/spoof.conf"
 [ -f "$CONF" ] && set_perm "$CONF" 0 0 0600 u:object_r:adb_data_file:s0
 
+# AppMask keeps its hidden-app list here, root-only, and mirrors it to
+# /data/system for system_server to read. Seeded now so the WebUI has a file to
+# edit on the first boot; the mirror is retried by service.sh if /data/system was
+# not writable this early.
+mkdir -p "$NMDIR/appmask" 2>/dev/null
+[ -f "$NMDIR/appmask/policy" ] || : > "$NMDIR/appmask/policy"
+set_perm "$NMDIR/appmask" 0 0 0700 u:object_r:adb_data_file:s0
+set_perm "$NMDIR/appmask/policy" 0 0 0600 u:object_r:adb_data_file:s0
+if [ -f "$MODPATH/appmask-sync.sh" ]; then
+    sh "$MODPATH/appmask-sync.sh" >/dev/null 2>&1 ||
+        ui_print "! AppMask: the policy could not be mirrored yet - retried at boot"
+fi
+
 # Both inotifyd handlers need the exec bit: inotifyd execs them directly, and the
 # manager's own set_permissions pass leaves every file 0644 regardless of the mode
 # stored in the zip. Without this, inotifyd stays resident and silently fails to exec
