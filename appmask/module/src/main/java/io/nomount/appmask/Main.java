@@ -4,6 +4,8 @@ import android.util.Log;
 
 import com.v7878.zygisk.ZygoteLoader;
 
+import top.canyie.pine.Pine;
+
 /**
  * Entry point called by the ZygoteLoader runtime after the module has been
  * injected into a process. The module declares {@code android} as its only
@@ -27,6 +29,10 @@ public final class Main {
 
             Policy.get().load(true);
             Callers.get().load(true);
+
+            // Loads libpine.so and prepares the runtime hook engine. If this
+            // throws, the rest of the suite still boots; only hiding is lost.
+            Pine.ensureInitialized();
 
             int hooked = PmsHooks.install();
             Log.i(TAG, "installed " + hooked + " hook(s)");

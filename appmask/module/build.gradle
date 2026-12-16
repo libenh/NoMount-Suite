@@ -34,6 +34,11 @@ zygisk {
     // here covers apps that talk to IPackageManager directly as well.
     packages("android")
 
+    // Pine ships libpine.so inside its AAR. The loader has to attach that
+    // library to the injected process, because system_server has no APK of its
+    // own to load it from.
+    attachNativeLibs = true
+
     id = "nomount-appmask"
     name = "NoMount AppMask"
     author = "libenh"
@@ -45,6 +50,7 @@ zygisk {
 dependencies {
     // The loader runtime is what calls Main.main() after injection.
     implementation 'com.github.vova7878.ZygoteLoader:runtime:939adb5685'
-    // ART entry-point hooking, used to wrap the package manager methods.
-    implementation 'com.github.vova7878:AndroidVMTools:b3d71a99e6'
+    // ART method hooking. Maven Central, so the build does not depend on a
+    // jitpack build queue that may have expired.
+    implementation 'top.canyie.pine:core:0.3.0'
 }
