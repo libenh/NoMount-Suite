@@ -34,11 +34,6 @@ zygisk {
     // here covers apps that talk to IPackageManager directly as well.
     packages("android")
 
-    // Pine ships libpine.so inside its AAR. The loader has to attach that
-    // library to the injected process, because system_server has no APK of its
-    // own to load it from.
-    attachNativeLibs = true
-
     id = "nomount-appmask"
     name = "NoMount AppMask"
     author = "libenh"
