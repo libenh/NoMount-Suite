@@ -62,5 +62,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: appmask-zip
-          path: appmask/module/build/outputs/magisk/*.zip
+          path: appmask/module/build/outputs/magisk/**/*.zip
           if-no-files-found: error
