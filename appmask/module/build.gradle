@@ -49,3 +49,13 @@ dependencies {
     // jitpack build queue that may have expired.
     implementation 'top.canyie.pine:core:0.3.0'
 }
+
+// The loader runtime and its stub both contribute zygisk/<abi>.so, and Gradle
+// 8 turns that into a hard failure ("duplicate but no duplicate handling
+// strategy"). The first copy is the one the plugin built for this module, so
+// keep it and drop the rest.
+tasks.configureEach { t ->
+    if (t.name.startsWith('mergeMagisk')) {
+        t.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+}
