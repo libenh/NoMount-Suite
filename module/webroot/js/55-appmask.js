@@ -61,30 +61,12 @@ function amPaintRows(box, kind, items) {
     box.append(d);
     return;
   }
-  items.forEach(function (name) {
-    const row = document.createElement("div");
-    row.className = "blk";
-    const dot = document.createElement("span");
-    dot.className = "dot";
-    const mid = document.createElement("span");
-    mid.className = "bmid";
-    const top = document.createElement("span");
-    top.className = "btop";
-    const nm = document.createElement("span");
-    nm.className = "bn";
-    nm.textContent = name;
-    top.append(nm);
-    mid.append(top);
-    const x = document.createElement("button");
-    x.className = "bx";
-    x.setAttribute("data-act", "amDel");
-    x.setAttribute("data-am", kind + "|" + name);
-    x.setAttribute("aria-label", "Remove");
-    x.title = "Remove";
-    x.textContent = "\u2715";
-    row.append(dot, mid, x);
-    box.append(row);
-  });
+  box.innerHTML = items.map(function (name) {
+    return '<div class="blk"><span class="dot"></span><span class="bmid">' +
+      '<span class="btop"><span class="bn">' + esc(name) + '</span></span></span>' +
+      '<button class="bx" title="Remove" aria-label="Remove" data-act="amDel" data-am="' +
+      esc(kind + "|" + name) + '">\u2715</button></div>';
+  }).join("");
 }
 
 function amSegPaint() {

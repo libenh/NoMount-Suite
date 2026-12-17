@@ -166,7 +166,18 @@ public final class PmsHooks {
 
     // ------------------------------------------------------------ filtering
 
+    /**
+     * Re-checks both files by mtime. The WebUI writes the policy and runs the
+     * mirror script, and this is what makes that take effect without a reboot:
+     * one stat per package query, no read unless the file changed.
+     */
+    private static void refresh() {
+        Policy.get().load(false);
+        Callers.get().load(false);
+    }
+
     private static Object filterSlice(Object slice) {
+        refresh();
         Set<String> callers = Callers.get().packages(Binder.getCallingUid());
         if (callers.isEmpty() || Policy.get().isEmpty()) {
             return slice;
@@ -198,6 +209,7 @@ public final class PmsHooks {
     }
 
     private static String[] filterNames(String[] names) {
+        refresh();
         Set<String> callers = Callers.get().packages(Binder.getCallingUid());
         if (callers.isEmpty()) {
             return names;
@@ -215,6 +227,7 @@ public final class PmsHooks {
     }
 
     private static boolean hiddenFromCaller(String target) {
+        refresh();
         if (target == null || Policy.get().isEmpty()) {
             return false;
         }

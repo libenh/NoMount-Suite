@@ -2881,6 +2881,7 @@ mod tests {
         include_str!("../module/webroot/js/30-checks.js"),
         include_str!("../module/webroot/js/40-rules.js"),
         include_str!("../module/webroot/js/50-apps.js"),
+        include_str!("../module/webroot/js/55-appmask.js"),
         include_str!("../module/webroot/js/60-boot.js"),
     ];
     const PAGE_PARTS: &[&str] = &[PAGE_HTML, PAGE_CSS];
