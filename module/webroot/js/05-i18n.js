@@ -510,6 +510,27 @@
     "Saving...": "保存中...",
     "Scanning...": "扫描中...",
     "Verifying...": "校验中...",
+    "Hide this app": "隐藏这个应用",
+    "List installed apps": "列出已安装应用",
+    "Every app": "所有应用",
+    "Listed apps only": "仅限列表中的应用",
+    "Filter this app only": "仅对这个应用生效",
+    "Never hide from this app": "从不对这个应用隐藏",
+    "Save and apply": "保存并生效",
+    "Reload from device": "从设备重新读取",
+    "App hide": "应用隐藏",
+    "What this covers, and what it cannot": "覆盖范围与做不到的事",
+    "Which apps are filtered": "哪些应用会被过滤",
+    "Enter a package name first.": "请先输入包名。",
+    "Letters, digits, dots and underscores; * matches a prefix.": "只能用字母、数字、点和下划线；* 表示前缀匹配。",
+    "Add at least one app below; the scope is the list itself.": "请在下方至少添加一个应用；生效范围就是这份列表。",
+    "This build has no AppMask payload.": "这个构建里没有应用隐藏组件。",
+    "Add at least one app to hide.": "请至少添加一个要隐藏的应用。",
+    "Could not encode the policy.": "无法编码配置。",
+    "No third-party app could be listed.": "没有列出任何第三方应用。",
+    "Filtering every app on this device.": "正在过滤本机所有应用。",
+    "An app is never hidden from itself. Settings, the launcher and the system user are excluded in code, or the app could not be uninstalled.":
+      "应用永远不会对自己隐藏。设置、桌面和系统用户已在代码中排除，否则被隐藏的应用就无法卸载。",
   };
 
   const ZH_HTML = {
@@ -550,6 +571,13 @@
       "引擎没有应答，所以暂时没有可检查的内容。请用<b>复制报告</b>获取问题报告所需的详细信息。",
     "Not checked yet. Press <b>Re-run</b>.": "尚未检查。请按<b>重新运行</b>。",
     "<b>Next:</b> reboot to finish this one.": "<b>下一步：</b>重启以完成此项。",
+    "<i></i><b>Hide apps from other apps</b>": "<i></i><b>对其他应用隐藏</b>",
+    "A hidden app is answered as <b>not installed</b> to the apps you pick: it disappears from their installed-app list, and asking for it by name fails.":
+      "对你选中的应用来说，被隐藏的应用会像<b>没有安装</b>一样：它从对方的已安装列表里消失，按包名查询也会失败。",
+    "<b>Every app</b> filters all of them. <b>Listed apps only</b> filters just the ones you name, which is what lets one app see what another cannot.":
+      "<b>所有应用</b>都会被过滤。<b>仅限列表中的应用</b>只过滤你指定的那些，这也是让一个应用看到另一个看不到的东西的办法。",
+    "A detector that reads <code>pm</code> output from a root shell, or parses the package database directly, is outside what this can answer.":
+      "从 root shell 读 <code>pm</code> 输出、或直接解析包数据库的检测，不在这个功能能覆盖的范围内。",
   };
 
   const RE = [], RE_HTML = [];

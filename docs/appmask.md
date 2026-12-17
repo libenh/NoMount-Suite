@@ -46,7 +46,12 @@ to `/data/system/nomount_appmask/jni/`, which system_server can read, and
 
 ## Configuration
 
-Edited through the WebUI, stored root-only at `/data/adb/nomount/appmask/policy`,
+The **App hide** page is the front end: add apps to hide, choose whether every app
+is filtered or only a named list, add never-hide exceptions, then Save and apply.
+The page writes the root-only file and runs the mirror script, so a change takes
+effect without a reboot.
+
+Stored root-only at `/data/adb/nomount/appmask/policy`,
 mirrored by `module/appmask-sync.sh` to
 `/data/system/nomount_appmask/policy`. One directive per line; `#` starts a
 comment:

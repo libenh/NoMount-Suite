@@ -1,7 +1,7 @@
 {
  "__about": "Synthetic WebUI fixtures: hand-made, no device data. See webui-harness.py.",
  "__synthetic": true,
- "__commands": "0a1a866aef0e",
+ "__commands": "fa9046101f90",
  "abi": {
   "out": "arm64-v8a",
   "rc": 0,
@@ -63,7 +63,7 @@
   "err": ""
  },
  "uidlist": {
-  "out": "com.example.detector\tuid 10213 · live\ncom.example.bank\tuid 10388 · live\ncom.example.wallet\tuid 10402 · live",
+  "out": "com.example.detector\tuid 10213 \u00b7 live\ncom.example.bank\tuid 10388 \u00b7 live\ncom.example.wallet\tuid 10402 \u00b7 live",
   "rc": 0,
   "err": ""
  },
@@ -83,7 +83,7 @@
   "err": ""
  },
  "uidksu": {
-  "out": "follow KernelSU DenyList\toff\nKernelSU driver\tversion 12345 · uapi 1\nglobal \"umount modules by default\"\toff\nDenyList covers\t2 of 8 installed package(s)\n  com.example.bank\tuid 10388 · live\n  com.example.wallet\tuid 10402 · live",
+  "out": "follow KernelSU DenyList\toff\nKernelSU driver\tversion 12345 \u00b7 uapi 1\nglobal \"umount modules by default\"\toff\nDenyList covers\t2 of 8 installed package(s)\n  com.example.bank\tuid 10388 \u00b7 live\n  com.example.wallet\tuid 10402 \u00b7 live",
   "rc": 0,
   "err": ""
  },
@@ -124,6 +124,16 @@
  },
  "guardprob": {
   "out": "00",
+  "rc": 0,
+  "err": ""
+ },
+ "ampolicy": {
+  "out": "",
+  "rc": 0,
+  "err": ""
+ },
+ "amdex": {
+  "out": "ok",
   "rc": 0,
   "err": ""
  }

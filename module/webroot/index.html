@@ -196,6 +196,64 @@
   </div>
 
   </section>
+  <section class="tab" id="tab-appmask" role="tabpanel" aria-labelledby="nb-appmask">
+  <div class="sec"><i></i><b>Hide apps from other apps</b></div>
+  <div class="card" id="cardAppMask">
+    <div class="card-h clp" role="button" tabindex="0" aria-expanded="false" data-act="toggleCard" data-act-key="activateOnEnter">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V7z"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+      <h2>Hidden apps</h2><span class="chip" id="amchip"> - </span><span class="chev">›</span>
+    </div>
+    <div class="u-hide" id="ambody">
+      <p class="note u-mt0" id="amnote"> - </p>
+
+      <div class="uidbar">
+        <input id="amhide" type="text" list="ampkgs" autocapitalize="off" autocomplete="off"
+               spellcheck="false" placeholder="com.example.secret" />
+        <button class="act" data-act="amAdd" data-arg="hide">Hide this app</button>
+        <button class="act" data-act="amPick">List installed apps</button>
+      </div>
+      <div id="amhidelist" class="blocklist"></div>
+
+      <div class="segstate" id="ammode"> - </div>
+      <div class="seg" id="amSeg" role="radiogroup" aria-label="Which apps are filtered">
+        <button type="button" class="seg-b" role="radio" aria-checked="false" data-v="all" data-act="amMode" data-arg="all">Every app</button>
+        <button type="button" class="seg-b" role="radio" aria-checked="false" data-v="scope" data-act="amMode" data-arg="scope">Listed apps only</button>
+      </div>
+
+      <div class="uidbar">
+        <input id="amscope" type="text" list="ampkgs" autocapitalize="off" autocomplete="off"
+               spellcheck="false" placeholder="com.example.detector" />
+        <button class="act" data-act="amAdd" data-arg="scope">Filter this app only</button>
+      </div>
+      <div id="amscopelist" class="blocklist"></div>
+
+      <div class="uidbar">
+        <input id="amexclude" type="text" list="ampkgs" autocapitalize="off" autocomplete="off"
+               spellcheck="false" placeholder="com.example.trusted" />
+        <button class="act" data-act="amAdd" data-arg="exclude">Never hide from this app</button>
+      </div>
+      <div id="amexcludelist" class="blocklist"></div>
+
+      <div class="btns">
+        <button class="act" data-act="amSave">Save and apply</button>
+        <button class="act" data-act="amReload">Reload from device</button>
+      </div>
+
+      <datalist id="ampkgs"></datalist>
+      <details class="ndet">
+        <summary>What this covers, and what it cannot</summary>
+        <p class="note">A hidden app is answered as <b>not installed</b> to the apps you pick: it
+          disappears from their installed-app list, and asking for it by name fails.</p>
+        <p class="note"><b>Every app</b> filters all of them. <b>Listed apps only</b> filters just
+          the ones you name, which is what lets one app see what another cannot.</p>
+        <p class="note">An app is never hidden from itself. Settings, the launcher and the system
+          user are excluded in code, or the app could not be uninstalled.</p>
+        <p class="note">A detector that reads <code>pm</code> output from a root shell, or parses
+          the package database directly, is outside what this can answer.</p>
+      </details>
+    </div>
+  </div>
+  </section>
   <section class="tab" id="tab-rules" role="tabpanel" aria-labelledby="nb-rules">
   <div class="sec"><i></i><b>Served content</b></div>
   <div class="card">
@@ -395,6 +453,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 9 6 9 6a15 15 0 0 1-3 3.6"/><path d="M6.2 6.5A15 15 0 0 0 3 12s3 6 9 6a9.6 9.6 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>
       <span>Hiding</span>
     </button>
+    <button class="navb" id="nb-appmask" role="tab" aria-selected="false" aria-controls="tab-appmask" tabindex="-1" data-act="showTab" data-arg="appmask" data-act-key="navKey">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V7z"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+      <span>App hide</span>
+    </button>
     <button class="navb" id="nb-rules" role="tab" aria-selected="false" aria-controls="tab-rules" tabindex="-1" data-act="showTab" data-arg="rules" data-act-key="navKey">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Rules</span>
@@ -426,6 +488,7 @@
 <script src="js/30-checks.js"></script>
 <script src="js/40-rules.js"></script>
 <script src="js/50-apps.js"></script>
+<script src="js/55-appmask.js"></script>
 <script src="js/60-boot.js"></script>
 </body>
 </html>

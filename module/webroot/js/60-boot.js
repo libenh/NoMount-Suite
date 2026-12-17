@@ -87,7 +87,7 @@
                        refreshAbsorb(),
                        refreshModules(), refreshFiles(), refreshRuleSummary(),
                        refreshIncident(), refreshBlocked(), refreshIsolated(),
-                       refreshKsuSource(),
+                       refreshKsuSource(), refreshAppMask(),
                        $("wobody").classList.contains("u-hide") ? woChipOnly() : refreshWhiteouts()]);
     if (!ev) paintVersions();
     if (rulesShown) loadRules();
@@ -119,6 +119,12 @@
     toggleFileView: (el) => toggleFileView(el),
     usToggle: (el) => usToggle(el),
     usApply: (el) => usApply(el),
+    amAdd: (el, ev, arg) => amAdd(arg, el),
+    amDel: (el) => amDel(el.getAttribute("data-am")),
+    amMode: (el, ev, arg) => amMode(arg),
+    amSave: (el) => amSave(el),
+    amReload: () => amLoad(true),
+    amPick: () => amPick(),
     pkgPick: (el) => pkgPick(el),
     uidScan: (el) => uidScan(el),
     woScan: (el) => woScan(el),

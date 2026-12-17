@@ -125,6 +125,10 @@ COMMANDS = {
     # Hiding -> Scan for candidates. Only a tap runs it, so a shot shows it only when a
     # driver taps Scan (shoot --scan).
     "uidscan": "sh /data/adb/modules/meta-nomount/uidscan.sh",
+    # AppMask page: the policy the page edits, and the payload check that tells
+    # "not configured" apart from "this build has no AppMask at all".
+    "ampolicy": "cat /data/adb/nomount/appmask/policy 2>/dev/null",
+    "amdex": "test -s /data/adb/modules/meta-nomount/classes.dex && echo ok",
 }
 
 STUB = """
@@ -164,6 +168,8 @@ window.ksu = {
     else if (has('$N/probation')) key = 'guardprob';
     else if (has('modules_update/meta-nomount/module.prop')) key = 'modprop';
     else if (has('pm list packages')) key = 'pkgs';
+    else if (has('appmask/policy')) key = 'ampolicy';
+    else if (has('classes.dex')) key = 'amdex';
     else if (has('uidscan.sh')) key = 'uidscan';
     else if (has('absorbed.list')) key = 'absorbedlist';
     else if (has('check --json')) key = 'check';
