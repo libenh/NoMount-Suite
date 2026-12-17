@@ -2871,6 +2871,7 @@ mod tests {
         "js/30-checks.js",
         "js/40-rules.js",
         "js/50-apps.js",
+        "js/55-appmask.js",
         "js/60-boot.js",
     ];
     const PAGE_JS: &[&str] = &[
