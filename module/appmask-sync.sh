@@ -22,6 +22,12 @@ mkdir -p "$SRC_DIR" || exit 1
 [ -f "$SRC" ] || : > "$SRC" || exit 1
 
 mkdir -p "$DST_DIR" || exit 1
+# umask 077 above is right for the source under /data/adb, and wrong here: system_server
+# is the system user, and a 0700 root directory makes every file below it unreadable to
+# the one process the mirror exists for. Group system, world-traversable.
+chmod 0755 "$DST_DIR" || exit 1
+chown 0:1000 "$DST_DIR" 2>/dev/null || true
+command -v restorecon >/dev/null 2>&1 && restorecon -R "$DST_DIR" 2>/dev/null
 
 # Pine's hook engine needs libpine.so, and system_server can only read it from
 # here: /data/adb belongs to root and the framework is not allowed in.

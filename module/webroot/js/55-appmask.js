@@ -5,6 +5,8 @@
 // through exec(), the same root shell the rest of the page uses.
 const AM_POLICY = "/data/adb/nomount/appmask/policy";
 const AM_MODULE = "/data/adb/modules/meta-nomount";
+const AM_DEX = AM_MODULE + "/classes.dex";
+const AM_SYNC = AM_MODULE + "/appmask-sync.sh";
 
 let AM = { hide: [], scope: [], exclude: [], present: true, loaded: false };
 let AM_PKGS = null;
@@ -37,7 +39,7 @@ function amText() {
 async function amLoad(force) {
   if (AM.loaded && !force) { amRender(); return; }
   const r = await exec("cat " + shq(AM_POLICY) + " 2>/dev/null");
-  const m = await exec("test -s " + shq(AM_MODULE + "/classes.dex") + " && echo ok");
+  const m = await exec("test -s " + shq(AM_DEX) + " && echo ok");
   const parsed = amParse(r.stdout);
   AM = {
     hide: parsed.hide,
@@ -157,11 +159,10 @@ async function amSave(btn) {
     toast("Could not encode the policy.", "bad");
     return;
   }
-  const cmd = "mkdir -p /data/adb/nomount/appmask && " +
+  const r = await exec("mkdir -p /data/adb/nomount/appmask && " +
     "printf '%s' " + shq(b64) + " | base64 -d > " + shq(AM_POLICY) + " && " +
     "chmod 600 " + shq(AM_POLICY) + " && " +
-    "sh " + shq(AM_MODULE + "/appmask-sync.sh");
-  const r = await exec(cmd);
+    "sh " + shq(AM_SYNC));
   done();
   if (r.errno !== 0) { toast(failText(r, "the policy could not be applied"), "bad"); return; }
   await amLoad(true);

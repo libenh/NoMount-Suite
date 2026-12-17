@@ -127,3 +127,6 @@ if [ "${_wipe_ok:-1}" = 0 ] && [ -s /data/adb/nomount/binds.list ]; then
     fi
 fi
 rm -rf /data/adb/nomount
+# The AppMask mirror is a copy of the hidden-app list living in /data/system, outside the
+# module, so removing the module has to remove it or the list outlives the feature.
+rm -rf /data/system/nomount_appmask
