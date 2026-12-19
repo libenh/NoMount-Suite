@@ -207,10 +207,25 @@
       <p class="note u-mt0" id="amnote"> - </p>
 
       <div class="uidbar">
-        <input id="amhide" type="text" list="ampkgs" autocapitalize="off" autocomplete="off"
+        <input id="amhide" type="text" autocapitalize="off" autocomplete="off"
                spellcheck="false" placeholder="com.example.secret" />
         <button class="act" data-act="amAdd" data-arg="hide">Hide this app</button>
-        <button class="act" data-act="amPick">List installed apps</button>
+        <button class="act" data-act="amPick">Pick from installed apps</button>
+      </div>
+
+      <div id="ampicker" class="u-hide">
+        <div class="segstate">A tap adds the app to the list selected here.</div>
+        <div class="seg" id="amKindSeg" role="radiogroup" aria-label="Which list a picked app goes into">
+          <button type="button" class="seg-b" role="radio" aria-checked="false" data-v="hide" data-act="amKind" data-arg="hide">Hide</button>
+          <button type="button" class="seg-b" role="radio" aria-checked="false" data-v="scope" data-act="amKind" data-arg="scope">Only these</button>
+          <button type="button" class="seg-b" role="radio" aria-checked="false" data-v="exclude" data-act="amKind" data-arg="exclude">Never hide</button>
+        </div>
+        <div class="uidbar">
+          <input id="amfilter" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"
+                 placeholder="Filter by package name" data-act-input="amFilter" />
+          <button class="act" data-act="amPick">Close</button>
+        </div>
+        <div class="list" id="ampanel"></div>
       </div>
       <div id="amhidelist" class="blocklist"></div>
 
@@ -221,14 +236,14 @@
       </div>
 
       <div class="uidbar">
-        <input id="amscope" type="text" list="ampkgs" autocapitalize="off" autocomplete="off"
+        <input id="amscope" type="text" autocapitalize="off" autocomplete="off"
                spellcheck="false" placeholder="com.example.detector" />
         <button class="act" data-act="amAdd" data-arg="scope">Filter this app only</button>
       </div>
       <div id="amscopelist" class="blocklist"></div>
 
       <div class="uidbar">
-        <input id="amexclude" type="text" list="ampkgs" autocapitalize="off" autocomplete="off"
+        <input id="amexclude" type="text" autocapitalize="off" autocomplete="off"
                spellcheck="false" placeholder="com.example.trusted" />
         <button class="act" data-act="amAdd" data-arg="exclude">Never hide from this app</button>
       </div>
@@ -239,7 +254,6 @@
         <button class="act" data-act="amReload">Reload from device</button>
       </div>
 
-      <datalist id="ampkgs"></datalist>
       <details class="ndet">
         <summary>What this covers, and what it cannot</summary>
         <p class="note">A hidden app is answered as <b>not installed</b> to the apps you pick: it

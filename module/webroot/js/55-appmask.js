@@ -169,27 +169,93 @@ async function amSave(btn) {
   toast(AM.hide.length + " app(s) hidden. A detector that is already running keeps what it saw until it restarts.", "ok");
 }
 
-function amFillPkgs() {
-  const dl = $("ampkgs");
-  if (!dl || !AM_PKGS) return;
-  dl.textContent = "";
-  AM_PKGS.forEach(function (p) {
-    const o = document.createElement("option");
-    o.value = p;
-    dl.append(o);
+let AM_KIND = "hide";
+
+function amKindSeg() {
+  const seg = $("amKindSeg");
+  if (!seg) return;
+  seg.querySelectorAll(".seg-b").forEach(function (b) {
+    const on = b.getAttribute("data-v") === AM_KIND;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
   });
 }
 
-async function amPick() {
+function amKind(v) {
+  if (v !== "hide" && v !== "scope" && v !== "exclude") return;
+  AM_KIND = v;
+  amKindSeg();
+  amFilter();
+}
+
+// Every installed app, not just the hidden ones: the point of the picker is to
+// find an app that is not on any list yet. System apps are included and marked,
+// because hiding a preinstalled app is a real case.
+function amPanelRows() {
+  const q = (($("amfilter") || {}).value || "").trim().toLowerCase();
+  const rows = (AM_PKGS || []).filter(function (p) {
+    return !q || p.name.toLowerCase().indexOf(q) >= 0;
+  });
+  const box = $("ampanel");
+  if (!box) return;
   if (!AM_PKGS) {
-    const r = await exec("pm list packages -3 2>/dev/null | sed 's/^package://' | sort");
-    AM_PKGS = (r.stdout || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    box.innerHTML = '<div class="blk-none">Reading the package list...</div>';
+    return;
   }
-  amFillPkgs();
-  if (!AM_PKGS.length) { toast("No third-party app could be listed.", "bad"); return; }
-  toast(AM_PKGS.length + " installed apps. Type in a field to filter them.", "ok");
-  const f = $("amhide");
-  if (f && !f.value) f.focus();
+  if (!rows.length) {
+    box.innerHTML = '<div class="blk-none">No installed app matches that.</div>';
+    return;
+  }
+  const already = AM[AM_KIND] || [];
+  box.innerHTML = rows.slice(0, 400).map(function (p) {
+    const on = already.indexOf(p.name) >= 0;
+    return '<div class="blk' + (on ? " live" : "") + '">' +
+      '<span class="dot"></span>' +
+      '<span class="bmid"><span class="btop"><span class="bn">' + esc(p.name) + '</span>' +
+      (p.system ? '<span class="bs">system</span>' : "") +
+      (on ? '<span class="bs">on this list</span>' : "") +
+      '</span></span>' +
+      '<button class="act u-btn-tight" data-act="amUse" data-am="' + esc(p.name) + '">' +
+      (on ? "Remove" : "Add") + '</button></div>';
+  }).join("");
+}
+
+function amFilter() { amPanelRows(); }
+
+async function amPick() {
+  const box = $("amfilter") && $("ampanel") ? $("ampicker") : null;
+  if (!box) return;
+  const closed = !box.classList.contains("u-hide");
+  if (closed) {
+    box.classList.add("u-hide");
+    return;
+  }
+  box.classList.remove("u-hide");
+  amKindSeg();
+  if (!AM_PKGS) {
+    amPanelRows();
+    // -U keeps every uid with its package, so a shared uid shows both names; the
+    // leading system check marks the preinstalled ones without a second call.
+    const r = await exec("pm list packages -U 2>/dev/null | sort");
+    const sys = await exec("pm list packages -s 2>/dev/null | sed 's/^package://'");
+    const sysSet = new Set((sys.stdout || "").split("\n").map(function (x) { return x.trim(); }));
+    AM_PKGS = (r.stdout || "").split("\n").map(function (l) {
+      const m = l.match(/^package:(\S+)/);
+      return m ? { name: m[1], system: sysSet.has(m[1]) } : null;
+    }).filter(Boolean);
+  }
+  amPanelRows();
+}
+
+function amUse(name) {
+  if (!name) return;
+  const list = AM[AM_KIND] || [];
+  const at = list.indexOf(name);
+  if (at >= 0) list.splice(at, 1);
+  else list.push(name);
+  AM[AM_KIND] = list;
+  amRender();
+  amPanelRows();
 }
 
 async function refreshAppMask() {
