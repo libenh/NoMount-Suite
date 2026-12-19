@@ -519,6 +519,7 @@
     "Save and apply": "保存并生效",
     "Reload from device": "从设备重新读取",
     "App hide": "应用隐藏",
+    "AppMask policy": "AppMask 应用隐藏规则",
     "What this covers, and what it cannot": "覆盖范围与做不到的事",
     "Pick from installed apps": "从已安装应用中选择",
     "A tap adds the app to the list selected here.": "点一下即把该应用加入此处选中的列表。",
